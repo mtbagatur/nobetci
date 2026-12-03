@@ -1,0 +1,8 @@
+label: noagent-cold-2
+condition: cold pool; oneagent_loaded: no
+freeze: 2026-12-03T17:54:01Z -> 2026-12-03T17:55:23Z (postgres paused 75s)
+pool before freeze: open=2 max_used=2
+client codes during freeze: 000 000 000 000 000 000 000 000 
+client 5xx: 0; client timeouts (000): 8
+keycloak 'acquisition timeout' log lines during freeze: 0
+graylog database-unavailable report created: none
