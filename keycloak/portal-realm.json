@@ -1,0 +1,19 @@
+{
+  "realm": "portal",
+  "enabled": true,
+  "bruteForceProtected": true,
+  "failureFactor": 5,
+  "maxFailureWaitSeconds": 300,
+  "eventsEnabled": true,
+  "eventsListeners": ["jboss-logging"],
+  "adminEventsEnabled": true,
+  "clients": [
+    {"clientId": "portal-web", "publicClient": true, "directAccessGrantsEnabled": true, "redirectUris": ["http://localhost:8080/*"]}
+  ],
+  "users": [
+    {"username": "ayse", "enabled": true, "email": "ayse@example.com", "firstName": "Ayse", "lastName": "Demir",
+     "credentials": [{"type": "password", "value": "Dogru-Parola-1", "temporary": false}]},
+    {"username": "mehmet", "enabled": true, "email": "mehmet@example.com", "firstName": "Mehmet", "lastName": "Kaya",
+     "credentials": [{"type": "password", "value": "Dogru-Parola-2", "temporary": false}]}
+  ]
+}
