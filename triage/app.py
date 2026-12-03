@@ -24,7 +24,8 @@ RULES = {
         "severity": "P3",
         "queries": {
             "Keycloak instance up": 'up{job="keycloak"}',
-            "Failed login rate, 5m (per second)": 'sum(rate(keycloak_user_events_total{event="login",error!=""}[5m]))',
+            "HTTP 401 rate, 5m (per second)": 'sum(rate(http_server_requests_seconds_count{status="401"}[5m]))',
+            "HTTP 400 rate, 5m (per second)": 'sum(rate(http_server_requests_seconds_count{status="400"}[5m]))',
         },
         "runbook": "runbooks/login-failure-burst.md",
     },

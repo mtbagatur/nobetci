@@ -5,15 +5,188 @@
   "failureFactor": 5,
   "maxFailureWaitSeconds": 300,
   "eventsEnabled": true,
-  "eventsListeners": ["jboss-logging"],
+  "eventsListeners": [
+    "jboss-logging"
+  ],
   "adminEventsEnabled": true,
   "clients": [
-    {"clientId": "portal-web", "publicClient": true, "directAccessGrantsEnabled": true, "redirectUris": ["http://localhost:8080/*"]}
+    {
+      "clientId": "portal-web",
+      "publicClient": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ]
+    }
   ],
   "users": [
-    {"username": "ayse", "enabled": true, "email": "ayse@example.com", "firstName": "Ayse", "lastName": "Demir",
-     "credentials": [{"type": "password", "value": "Dogru-Parola-1", "temporary": false}]},
-    {"username": "mehmet", "enabled": true, "email": "mehmet@example.com", "firstName": "Mehmet", "lastName": "Kaya",
-     "credentials": [{"type": "password", "value": "Dogru-Parola-2", "temporary": false}]}
+    {
+      "username": "ayse",
+      "enabled": true,
+      "email": "ayse@example.com",
+      "firstName": "Ayse",
+      "lastName": "Demir",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Dogru-Parola-1",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "mehmet",
+      "enabled": true,
+      "email": "mehmet@example.com",
+      "firstName": "Mehmet",
+      "lastName": "Kaya",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Dogru-Parola-2",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-01",
+      "enabled": true,
+      "email": "smoke-01@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 01",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-02",
+      "enabled": true,
+      "email": "smoke-02@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 02",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-03",
+      "enabled": true,
+      "email": "smoke-03@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 03",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-04",
+      "enabled": true,
+      "email": "smoke-04@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 04",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-05",
+      "enabled": true,
+      "email": "smoke-05@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 05",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-06",
+      "enabled": true,
+      "email": "smoke-06@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 06",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-07",
+      "enabled": true,
+      "email": "smoke-07@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 07",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-08",
+      "enabled": true,
+      "email": "smoke-08@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 08",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-09",
+      "enabled": true,
+      "email": "smoke-09@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 09",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "smoke-10",
+      "enabled": true,
+      "email": "smoke-10@example.com",
+      "firstName": "Smoke",
+      "lastName": "Check 10",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Smoke-Parola-9",
+          "temporary": false
+        }
+      ]
+    }
   ]
 }

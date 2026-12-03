@@ -1,0 +1,71 @@
+# nobetci
+
+Operating a real application the way an L2 application operations team does: logs to alerts, alerts to incident reports where every statement points at its evidence.
+
+The application is **Keycloak** (identity server) on PostgreSQL. Nothing in it is mocked: the log lines, metrics, lockouts and failures are Keycloak's own.
+
+## The problem
+
+An alert that says "errors are high" starts an investigation; it does not finish one. The on-call engineer still has to find the log lines, read the metrics and decide what happened. This project does that first pass automatically and shows its work: a report is only allowed to state what a log line or a metric reading supports.
+
+## How it works
+
+```
+Keycloak (JSON log file, /metrics)
+   │  Fluent Bit: tail → GELF, audit events split into fields
+   ▼
+Kafka (topic keycloak-logs)
+   ▼
+Graylog (Kafka GELF input, OpenSearch)        Prometheus (Keycloak, shipper)
+   │  alert definitions (aggregations)               ▲
+   ▼  HTTP notification with log backlog             │ readings at alert time
+Triage service ──────────────────────────────────────┘
+   ▼
+reports/<time>-<alert>.md   findings → evidence E1..En
+```
+
+- **Log fields.** Keycloak audit events (`type="LOGIN_ERROR", ipAddress=...`) become searchable fields (`event_type`, `event_ipAddress`, `event_username`, `event_error`).
+- **Alerts.** Three Graylog definitions, created by `graylog/bootstrap.py`: failed-login burst per address, database connection failures, error spike.
+- **Triage.** `triage/app.py` (Python standard library only) turns the alert, its log backlog and Prometheus readings into numbered evidence, applies rules and writes the report. A failed metric query is written into the report as failed, not hidden.
+- **Optional model summary.** Point `LLM_BASE_URL` and `LLM_MODEL` at any OpenAI-compatible endpoint (a local model works). Sentences that cite no evidence, or evidence that does not exist, are dropped. Log text is passed as data. Without a model the report is complete.
+
+## Try it
+
+Requirements: Docker with Compose, about 6 GB of free memory.
+
+```bash
+cp .env.example .env      # set local passwords
+make up                   # first start takes a few minutes
+make setup                # Graylog input, notification, alerts
+make burst                # scenario 1
+make reports
+```
+
+Graylog: http://localhost:9001 · Keycloak: http://localhost:8080 · Prometheus: http://localhost:9090
+
+## Scenarios
+
+| Command | What happens | Result on 2026-12-03 |
+|---|---|---|
+| `make burst` | 30 failed logins against two accounts | Report 23 s after the first failed login: one source address, two accounts, brute-force lockout detected. [Report](docs/examples/login-failure-burst.md) |
+| `make db-outage` | PostgreSQL frozen for 75 s | Logins return 500; alert from `Acquisition timeout` and `connection attempt failed` lines; Keycloak recovers without a restart. [Report](docs/examples/database-unavailable.md), [postmortem](docs/postmortem-database-outage.md) |
+| `make bad-release` | Deploys a database pool size of 1 | Keycloak never becomes ready; `scripts/deploy.sh` rolls back and the post-deployment check passes 10/10 logins. |
+
+Runbooks for each alert are in [`runbooks/`](runbooks).
+
+One finding from building this: a post-deployment check that logs in with one account in parallel locks that account, because Keycloak's brute-force protection treats fast parallel logins as an attack. The check uses ten separate accounts for that reason.
+
+## Tests
+
+```bash
+make test
+```
+
+Six unit tests cover the evidence rules: every finding cites existing evidence, unknown alerts are reported as unclassified, failed metric readings are stated, uncited or invented model sentences are dropped, and log text cannot break the report table.
+
+## Limits
+
+- Single node of everything; no TLS, no authentication on Kafka. Local use only.
+- Alert thresholds are fixed numbers, tuned for the scenarios above.
+- The triage rules cover three alerts. Anything else is reported with its evidence and marked unclassified.
+- Not tested yet on Kubernetes or OpenShift.
