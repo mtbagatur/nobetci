@@ -19,5 +19,5 @@ The database stopped answering. Keycloak holds no session state that survives wi
 - Keycloak recovered on its own once the database answered.
 
 ## What to improve
-- Health check on `/health/ready` stayed green for part of the outage; add an alert on `agroal_awaiting_count` above zero.
+- The alert depends on error lines appearing in the log; add a metric alert on `agroal_awaiting_count` above zero to catch pool pressure earlier.
 - Users received a raw 500; the client application should show a retry message.
