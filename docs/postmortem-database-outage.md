@@ -19,5 +19,6 @@ The database stopped answering. Keycloak holds no session state that survives wi
 - Keycloak recovered on its own once the database answered.
 
 ## What to improve
-- The alert depends on error lines appearing in the log; add a metric alert on `agroal_awaiting_count` above zero to catch pool pressure earlier.
+- The alert depends on error lines appearing in the log. Add a metric alert on connections held (`agroal_active_count`) together with login duration (`http_server_requests_seconds_max`). Not added yet; the test is to freeze the database again and see it fire.
+- Correction (same day): the first version of this item proposed alerting on `agroal_awaiting_count` above zero. A repeat run showed that would have stayed silent: logins hung instead of failing, waiting stayed at 0, connections in use went 0 to 7 and the longest login reached about 80 s. See `docs/examples/db-freeze-two-views/prometheus-and-logs.txt` and `docs/examples/db-freeze-matrix/README.md`.
 - Users received a raw 500; the client application should show a retry message.
