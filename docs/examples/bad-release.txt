@@ -1,0 +1,11 @@
+# make bad-release  (2026-12-03T15:58:21Z, host: single laptop, stack: postgres + keycloak 26.0)
+$ make bad-release
+scripts/deploy.sh 1
+deploying db pool max: 20 -> 1
+post-deployment check failed; rolling back to 20
+smoke: 10/10 logins succeeded within 5s
+rolled back: db pool max = 20
+make: *** [Makefile:14: bad-release] Error 2
+exit code: 2
+# finished 2026-12-03T16:01:51Z
+# .release now: 20
