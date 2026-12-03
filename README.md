@@ -34,7 +34,7 @@ reports/<time>-<alert>.md   findings → evidence E1..En
 Requirements: Docker with Compose, about 6 GB of free memory.
 
 ```bash
-cp .env.example .env      # set local passwords
+cp .env.example .env      # set local passwords (the file explains the Graylog hash)
 make up                   # first start takes a few minutes
 make setup                # Graylog input, notification, alerts
 make burst                # scenario 1
@@ -49,7 +49,7 @@ Graylog: http://localhost:9001 · Keycloak: http://localhost:8080 · Prometheus:
 |---|---|---|
 | `make burst` | 30 failed logins against two accounts | Report 23 s after the first failed login: one source address, two accounts, brute-force lockout detected. [Report](docs/examples/login-failure-burst.md) |
 | `make db-outage` | PostgreSQL frozen for 75 s | Logins return 500; alert from `Acquisition timeout` and `connection attempt failed` lines; Keycloak recovers without a restart. [Report](docs/examples/database-unavailable.md), [postmortem](docs/postmortem-database-outage.md) |
-| `make bad-release` | Deploys a database pool size of 1 | Keycloak never becomes ready; `scripts/deploy.sh` rolls back and the post-deployment check passes 10/10 logins. |
+| `make bad-release` | Deploys a database pool size of 1 | Keycloak never becomes ready; `scripts/deploy.sh` rolls back and the post-deployment check passes 10/10 logins. [Output](docs/examples/bad-release.txt) |
 
 Runbooks for each alert are in [`runbooks/`](runbooks).
 
@@ -69,3 +69,7 @@ Six unit tests cover the evidence rules: every finding cites existing evidence, 
 - Alert thresholds are fixed numbers, tuned for the scenarios above.
 - The triage rules cover three alerts. Anything else is reported with its evidence and marked unclassified.
 - Not tested yet on Kubernetes or OpenShift.
+
+## License
+
+MIT, see [LICENSE](LICENSE).

@@ -36,7 +36,7 @@ RULES = {
             "Keycloak instance up": 'up{job="keycloak"}',
             "DB connections in use": "agroal_active_count",
             "Requests waiting for a DB connection": "agroal_awaiting_count",
-            "DB pool max": "agroal_max_used_count",
+            "DB connections, highest used so far": "agroal_max_used_count",
         },
         "runbook": "runbooks/database-unavailable.md",
     },
