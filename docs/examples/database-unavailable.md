@@ -20,6 +20,8 @@
 | E5 | metric | 2026-12-03T14:26:31+00:00 | prometheus: agroal_awaiting_count | Requests waiting for a DB connection = 0 |
 | E6 | metric | 2026-12-03T14:26:31+00:00 | prometheus: agroal_max_used_count | DB pool max = 2 |
 
+> Note: the label of E6 was corrected after this run. `agroal_max_used_count` is the highest number of database connections used so far, not the pool size.
+
 ## Not checked
 - Network path between client and Keycloak.
 - Changes deployed in the last 24 hours (see deploy history).
