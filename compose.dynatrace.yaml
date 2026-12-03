@@ -1,0 +1,36 @@
+# Dynatrace add-on: OneAgent is injected into the Keycloak container only (PaaS / app-only mode).
+# Use: docker compose -f compose.yaml -f compose.dynatrace.yaml ...
+services:
+  dt-probe:
+    image: alpine:latest
+    profiles: ["dt-probe"]
+    environment:
+      DT_ENV_URL: ${DT_ENV_URL:?set DT_ENV_URL}
+      DT_PAAS_TOKEN: ${DT_PAAS_TOKEN:?set DT_PAAS_TOKEN}
+    volumes: ["./dynatrace:/dt:ro"]
+    command: ["sh", "/dt/probe.sh"]
+    restart: "no"
+
+  dt-agent-fetch:
+    image: alpine:latest
+    environment:
+      DT_ENV_URL: ${DT_ENV_URL:?set DT_ENV_URL}
+      DT_PAAS_TOKEN: ${DT_PAAS_TOKEN:?set DT_PAAS_TOKEN}
+    volumes:
+      - ./dynatrace:/dt:ro
+      - dtagent:/opt/dynatrace/oneagent
+    command: ["sh", "/dt/fetch-agent.sh"]
+    restart: "no"
+
+  keycloak:
+    environment:
+      LD_PRELOAD: /opt/dynatrace/oneagent/agent/lib64/liboneagentproc.so
+      DT_TAGS: project=nobetci
+      DT_CUSTOM_PROP: stack=nobetci-local
+    volumes:
+      - dtagent:/opt/dynatrace/oneagent:ro
+    depends_on:
+      dt-agent-fetch: {condition: service_completed_successfully}
+
+volumes:
+  dtagent:

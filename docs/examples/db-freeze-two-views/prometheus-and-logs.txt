@@ -1,0 +1,38 @@
+# Database freeze, run 2026-12-03 (UTC). Keycloak 26.0 with Dynatrace OneAgent (app-only) injected.
+# postgres paused 17:38:22Z, resumed ~17:39:42Z (scripts/db-outage.sh 75)
+
+## Client side (scripts/db-outage.sh, curl -m 8)
+000 000 000 000 000 000 000 000   (8 requests, all timed out; no HTTP 5xx)
+
+## Graylog alert database-unavailable: did not fire (no report in reports/ for this window)
+Keycloak log lines matching 'acquisition timeout' 17:38-17:41Z: 0
+After resume, LOGIN_ERROR events:
+      2 2026-12-03 17:39:42,633	error="user_temporarily_disabled"
+      1 2026-12-03 17:39:42,638	error="user_temporarily_disabled"
+      1 2026-12-03 17:39:42,640	error="user_temporarily_disabled"
+      1 2026-12-03 17:39:42,641	error="user_temporarily_disabled"
+      1 2026-12-03 17:39:42,648	error="user_temporarily_disabled"
+      1 2026-12-03 17:39:42,656	error="user_temporarily_disabled"
+
+## prometheus: up{job="keycloak"} (15s step)
+{'__name__': 'up', 'instance': 'keycloak:9000', 'job': 'keycloak'} 37:30=1.0 37:45=1.0 38:00=1.0 38:15=1.0 38:30=1.0 38:45=1.0 39:00=1.0 39:15=1.0 39:30=1.0 39:45=1.0 40:00=1.0 40:15=1.0 40:30=1.0
+
+## prometheus: sum(agroal_active_count) (15s step)
+ 37:30=0.0 37:45=0.0 38:00=0.0 38:15=0.0 38:30=1.0 38:45=3.0 39:00=4.0 39:15=6.0 39:30=7.0 39:45=0.0 40:00=0.0 40:15=0.0 40:30=0.0
+
+## prometheus: sum(agroal_awaiting_count) (15s step)
+ 37:30=0.0 37:45=0.0 38:00=0.0 38:15=0.0 38:30=0.0 38:45=0.0 39:00=0.0 39:15=0.0 39:30=0.0 39:45=0.0 40:00=0.0 40:15=0.0 40:30=0.0
+
+## prometheus: max(http_server_requests_seconds_max{uri=~".*token.*"}) (15s step)
+ 37:30=0.21 37:45=0.21 38:00=0.21 38:15=0.21 38:30=0.18 38:45=8.0 39:00=8.0 39:15=8.0 39:30=8.0 39:45=80.29 40:00=80.29 40:15=80.29 40:30=80.29
+
+## prometheus: sum by (status)(increase(http_server_requests_seconds_count{uri=~".*token.*"}[1m])) (15s step)
+{'status': '200'} 37:30=109.09 37:45=109.09 38:00=120.0 38:15=120.0 38:30=98.18 38:45=65.45 39:00=32.73 39:15=0.0 39:30=0.0 39:45=1.09 40:00=1.09 40:15=12.0 40:30=12.0
+{'status': '401'} 40:00=0.0 40:15=0.0 40:30=0.0
+{'status': 'RESET'} 38:45=1.29 39:00=2.24 39:15=4.29 39:30=5.45 39:45=6.55 40:00=4.36 40:15=3.27 40:30=1.09
+
+## Dynatrace (Services explorer, last 30 min, read 2026-12-03 ~17:45Z)
+Two services detected automatically, both "Netty on 0:0:0:0:0:0:0:0:*" (Keycloak 8080 and management 9000).
+Failure rate 0% on both (the freeze produced no HTTP errors, only hangs).
+Response time p50: 2.26 ms and 106.7 ms; throughput 24/min and 40/min.
+Response-time chart and Problems view for the freeze window: not captured yet.
