@@ -10,6 +10,15 @@ groups:
         labels: {severity: page}
         annotations:
           summary: "Database connections held for over a minute ({{ $value }} still active)"
+      - alert: KeycloakDbConnectionsHeldFast
+        # Same signal on a 30 s lookback. The 1m rule first fired 95-105 s into a freeze, after a warmed pool's
+        # silent window (~82 s) had ended. Backtest on the stored runs (docs/examples/dynatrace-runs/rule-backtest.tsv):
+        # 0 true points in 547 baseline points, true 35-40 s into each freeze.
+        expr: min_over_time(sum(agroal_active_count)[30s:5s]) >= 1
+        for: 15s
+        labels: {severity: page}
+        annotations:
+          summary: "Database connections held for over 30 seconds ({{ $value }} still active)"
       - alert: KeycloakLoginsStalled
         # The probe keeps sending logins; if none finish for 2 minutes, logins are stuck.
         expr: sum(increase(http_server_requests_seconds_count{uri="/realms/{realm}/protocol/{protocol}/token"}[2m])) == 0

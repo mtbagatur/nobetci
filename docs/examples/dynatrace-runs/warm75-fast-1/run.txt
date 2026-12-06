@@ -1,0 +1,22 @@
+label: warm75-fast-1
+load interval: 10s
+oneagent_loaded: yes; KC_DB_POOL_MAX_SIZE: 20
+baseline: 2026-12-06T23:30:46Z -> 2026-12-06T23:36:16Z
+freeze:   2026-12-06T23:36:16Z -> 2026-12-06T23:37:32Z (postgres paused 75s)
+recovery: 2026-12-06T23:37:32Z -> 2026-12-06T23:39:06Z
+client baseline: requests 33, codes {'200': 32, '401': 1}, p50 0.131s, p95 0.189s, max 0.204s
+client freeze:   requests 5, codes {'000': 4, '200': 1}, p50 30.002s, p95 30.002s, max 30.002s
+client recovery: requests 12, codes {'200': 12}, p50 0.127s, p95 25.917s, max 25.917s
+pool at freeze start: idle 10, max used so far 10; prewarm: 1
+prometheus 20s before resume: active connections 5, waiting 0
+prometheus alerts firing at any point in freeze window: KeycloakDbConnectionsHeldFast
+keycloak 'acquisition timeout' log lines during freeze: 0
+dynatrace: pull with dynatrace/export.sh for 2026-12-06T23:30:46Z .. 2026-12-06T23:39:06Z (needs DT_READ_TOKEN)
+alert timing (ALERTS series, scripts/alert-timing.py):
+  pending: KeycloakDbConnectionsHeld 23:37:36Z -> 23:37:41Z (first seen 80 s after freeze start, 5 s steps)
+  pending: KeycloakDbConnectionsHeldFast 23:37:06Z -> 23:37:16Z (first seen 50 s after freeze start, 5 s steps)
+  firing: KeycloakDbConnectionsHeldFast 23:37:21Z -> 23:37:41Z (first seen 65 s after freeze start, 5 s steps)
+finding: live check of the 30 s rule on the failure the log alert cannot see. A warmed pool (10 idle) and a 75 s freeze:
+      4 logins hung until the client gave up (30 s, code 000), 0 'acquisition timeout' lines, so nothing for a log alert.
+      KeycloakDbConnectionsHeldFast fired 65 s into the freeze (10 s before it ended); the 1m rule only reached pending, 80 s in,
+      after the freeze had ended, and never fired. The 401 in the baseline is the prewarm smoke check sharing an account with the load.

@@ -1,0 +1,18 @@
+# Prometheus ALERTS series per run, read 2026-12-07 with scripts/alert-timing.py (query_range, step 5 s).
+# Rules: prometheus/rules.yml. KeycloakDbConnectionsHeld = min_over_time(sum(agroal_active_count)[1m:5s]) >= 1, for 30s.
+
+== freeze-pool20-1 (freeze start 2026-12-06T21:30:02Z)
+pending: KeycloakDbConnectionsHeld 21:31:12Z -> 21:31:37Z (first seen 70 s after freeze start, 5 s steps)
+firing: KeycloakDbConnectionsHeld 21:31:42Z -> 21:37:12Z (first seen 100 s after freeze start, 5 s steps)
+
+== pool2-errors-1 (freeze start 2026-12-06T22:19:58Z)
+pending: KeycloakDbConnectionsHeld 22:21:08Z -> 22:21:33Z (first seen 70 s after freeze start, 5 s steps)
+firing: KeycloakDbConnectionsHeld 22:21:38Z -> 22:27:08Z (first seen 100 s after freeze start, 5 s steps)
+
+== lowload-pool20-1 (freeze start 2026-12-06T22:42:49Z)
+pending: KeycloakDbConnectionsHeld 22:43:54Z -> 22:44:19Z (first seen 65 s after freeze start, 5 s steps)
+firing: KeycloakDbConnectionsHeld 22:44:24Z -> 22:49:54Z (first seen 95 s after freeze start, 5 s steps)
+
+== warm-pool20-1 (freeze start 2026-12-06T23:16:38Z)
+pending: KeycloakDbConnectionsHeld 23:17:53Z -> 23:18:18Z (first seen 75 s after freeze start, 5 s steps)
+firing: KeycloakDbConnectionsHeld 23:18:23Z -> 23:21:48Z (first seen 105 s after freeze start, 5 s steps)

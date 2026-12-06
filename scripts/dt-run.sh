@@ -38,3 +38,4 @@ stats() { python3 scripts/load-stats.py "$load" "$1" "$2"; }
   echo "keycloak 'acquisition timeout' log lines during freeze: $acq"
   echo "dynatrace: pull with dynatrace/export.sh for $t0 .. $t3 (needs DT_READ_TOKEN)"
 } | tee "$dir/run.txt"
+{ echo "alert timing (ALERTS series, scripts/alert-timing.py):"; python3 scripts/alert-timing.py "$t1" "$t3" | sed 's/^/  /'; } | tee -a "$dir/run.txt"
