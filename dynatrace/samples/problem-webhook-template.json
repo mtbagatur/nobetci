@@ -1,0 +1,12 @@
+{
+  "source": "dynatrace",
+  "problem_id": "{ProblemID}",
+  "state": "{State}",
+  "title": "{ProblemTitle}",
+  "severity": "{ProblemSeverity}",
+  "impact": "{ProblemImpact}",
+  "impacted_entity": "{ImpactedEntity}",
+  "root_cause": "{RootCause}",
+  "url": "{ProblemURL}",
+  "tags": "{Tags}"
+}

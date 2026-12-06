@@ -1,0 +1,4 @@
+// Davis problems that were open at any time in the window.
+fetch dt.davis.problems, from:"{from}", to:"{to}"
+| fields timestamp, display_id, event.name, event.status, event.category, event.start, event.end, root_cause_entity_name, affected_entity_ids
+| sort timestamp asc

@@ -1,0 +1,19 @@
+# Alerts for the failure that logs do not show: requests hanging on a frozen database.
+# A hang produces no error line and no 5xx, so these rules watch held connections and finished logins instead.
+groups:
+  - name: keycloak-hang
+    rules:
+      - alert: KeycloakDbConnectionsHeld
+        # Connections stay checked out for a full minute: queries are not coming back.
+        expr: min_over_time(sum(agroal_active_count)[1m:5s]) >= 1
+        for: 30s
+        labels: {severity: page}
+        annotations:
+          summary: "Database connections held for over a minute ({{ $value }} still active)"
+      - alert: KeycloakLoginsStalled
+        # The probe keeps sending logins; if none finish for 2 minutes, logins are stuck.
+        expr: sum(increase(http_server_requests_seconds_count{uri="/realms/{realm}/protocol/{protocol}/token"}[2m])) == 0
+        for: 30s
+        labels: {severity: page}
+        annotations:
+          summary: "No login request finished in the last 2 minutes"

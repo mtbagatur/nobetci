@@ -1,0 +1,4 @@
+// Login request latency and volume on the Keycloak service, 30 s buckets.
+fetch spans, from:"{from}", to:"{to}"
+| filter request.is_root_span == true and contains(endpoint.name, "token")
+| makeTimeseries {requests = count(), p50 = percentile(duration, 50), p95 = percentile(duration, 95), failed = countIf(request.is_failed == true)}, interval:30s

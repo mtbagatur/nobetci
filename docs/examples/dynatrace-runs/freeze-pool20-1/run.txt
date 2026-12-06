@@ -1,0 +1,17 @@
+label: freeze-pool20-1
+oneagent_loaded: yes; KC_DB_POOL_MAX_SIZE: 20
+baseline: 2026-12-06T21:15:02Z -> 2026-12-06T21:30:02Z
+freeze:   2026-12-06T21:30:02Z -> 2026-12-06T21:37:02Z (postgres paused 420s)
+recovery: 2026-12-06T21:37:02Z -> 2026-12-06T21:42:02Z
+client baseline: requests 898, codes {'200': 898}, p50 0.045s, p95 0.053s, max 0.065s
+client freeze:   requests 414, codes {'000': 2, '200': 1, '500': 411}, p50 5.036s, p95 5.043s, max 30.003s
+client recovery: requests 305, codes {'200': 304, '500': 1}, p50 0.042s, p95 0.049s, max 5.035s
+prometheus 20s before resume: active connections 2, waiting 0
+prometheus alerts firing at any point in freeze window: KeycloakDbConnectionsHeld
+keycloak 'acquisition timeout' log lines during freeze: 1233
+dynatrace: pull with dynatrace/export.sh for 2026-12-06T21:15:02Z .. 2026-12-06T21:42:02Z (needs DT_READ_TOKEN)
+note: client lines were empty in the first write (the awk in dt-run.sh needed gawk; this machine has mawk);
+      they were recomputed from load.txt with scripts/load-stats.py, which dt-run.sh now uses.
+finding: under steady load (1 login/s) the same freeze with pool 20 gave errors, not a hang:
+      411 of 414 logins got HTTP 500 after ~5 s ('Acquisition timeout while waiting for new connection').
+      The earlier pool-20 runs in db-freeze-matrix (one account, 8 requests) hung instead. Load level changes the failure shape.

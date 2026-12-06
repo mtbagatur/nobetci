@@ -1,0 +1,2 @@
+// Built-in service metrics for every service in the window.
+timeseries {rt = avg(dt.service.request.response_time), reqs = sum(dt.service.request.count), fails = sum(dt.service.request.failure_count)}, by:{dt.entity.service}, from:"{from}", to:"{to}", interval:30s

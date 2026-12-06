@@ -1,0 +1,4 @@
+// Raw Davis events (anomalies before or without a problem).
+fetch dt.davis.events, from:"{from}", to:"{to}"
+| fields timestamp, event.name, event.status, event.category, dt.source_entity, event.start, event.end
+| sort timestamp asc

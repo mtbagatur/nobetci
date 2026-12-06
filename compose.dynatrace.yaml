@@ -11,6 +11,17 @@ services:
     command: ["sh", "/dt/probe.sh"]
     restart: "no"
 
+  dt-export:
+    image: python:3.12-slim
+    profiles: ["dt-export"]
+    environment:
+      DT_ENV_URL: ${DT_ENV_URL:?set DT_ENV_URL}
+      DT_READ_TOKEN: ${DT_READ_TOKEN:?set DT_READ_TOKEN}
+    volumes: [".:/repo"]
+    working_dir: /repo/dynatrace
+    entrypoint: ["python3", "export.py"]
+    restart: "no"
+
   dt-agent-fetch:
     image: alpine:latest
     environment:
