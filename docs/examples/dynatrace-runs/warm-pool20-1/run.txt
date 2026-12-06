@@ -1,0 +1,22 @@
+label: warm-pool20-1
+load interval: 10s
+oneagent_loaded: yes; KC_DB_POOL_MAX_SIZE: 20
+baseline: 2026-12-06T23:11:10Z -> 2026-12-06T23:16:38Z
+freeze:   2026-12-06T23:16:38Z -> 2026-12-06T23:21:39Z (postgres paused 300s)
+recovery: 2026-12-06T23:21:39Z -> 2026-12-06T23:24:10Z
+client baseline: requests 33, codes {'200': 32, '401': 1}, p50 0.061s, p95 0.116s, max 1.298s
+client freeze:   requests 30, codes {'000': 8, '500': 22}, p50 5.046s, p95 30.002s, max 30.002s
+client recovery: requests 15, codes {'200': 15}, p50 0.052s, p95 0.083s, max 0.083s
+pool at freeze start: idle 9, max used so far 9; prewarm: 1
+prometheus 20s before resume: active connections 8, waiting 0
+prometheus alerts firing at any point in freeze window: KeycloakDbConnectionsHeld
+keycloak 'acquisition timeout' log lines during freeze: 66
+dynatrace: pull with dynatrace/export.sh for 2026-12-06T23:11:10Z .. 2026-12-06T23:24:10Z (needs DT_READ_TOKEN)
+note: load.txt times are when each login finished (the line is written after curl returns).
+finding: this reproduces the old hang and explains it. With 9 idle connections at freeze start, the first 8 logins
+      (started 23:16:40 .. 23:17:50, one every 10 s) each took an idle connection and hung until the client gave up (30 s, code 000).
+      No error and no 'acquisition timeout' line until the idle connections ran out: the first HTTP 500 started ~23:18:00,
+      about 82 s after the freeze began. The db-freeze-matrix runs froze for 75 s, so they ended inside this silent window.
+      Rule of thumb from this run: silent time ~ idle connections x interval between requests.
+note: the single 401 at 23:16:10 came during the prewarm, when the smoke check and the steady load used the same account at once
+      (brute-force protection), not from the freeze.

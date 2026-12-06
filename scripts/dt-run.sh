@@ -13,6 +13,8 @@ agent=$(docker exec nobetci-keycloak-1 sh -c 'grep -c liboneagentproc /proc/1/ma
 pool=$(docker exec nobetci-keycloak-1 printenv KC_DB_POOL_MAX_SIZE 2>/dev/null || echo 20)
 scripts/steady-load.sh $((base + freeze + rec)) "$load" &
 t0=$(date -u +%FT%TZ); sleep "$base"
+if [ -n "${PREWARM:-}" ]; then for _ in 1 2 3 4 5 6; do scripts/smoke.sh >/dev/null 2>&1; sleep 2; done; sleep 15; fi
+avail=$(prom 'sum(agroal_available_count)'); maxused=$(prom 'sum(agroal_max_used_count)')
 t1=$(date -u +%FT%TZ); docker compose pause postgres >/dev/null
 sleep $((freeze - 20)); held=$(prom 'sum(agroal_active_count)'); waiting=$(prom 'sum(agroal_awaiting_count)'); sleep 20
 alerts_freeze=$(alerts_fired "${freeze}s")
@@ -30,6 +32,7 @@ stats() { python3 scripts/load-stats.py "$load" "$1" "$2"; }
   echo "client baseline: $(stats "$t0" "$t1")"
   echo "client freeze:   $(stats "$t1" "$t2")"
   echo "client recovery: $(stats "$t2" "$t3")"
+  echo "pool at freeze start: idle $avail, max used so far $maxused; prewarm: ${PREWARM:-no}"
   echo "prometheus 20s before resume: active connections $held, waiting $waiting"
   echo "prometheus alerts firing at any point in freeze window: $alerts_freeze"
   echo "keycloak 'acquisition timeout' log lines during freeze: $acq"
