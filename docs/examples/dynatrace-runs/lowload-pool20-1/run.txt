@@ -1,0 +1,17 @@
+label: lowload-pool20-1
+load interval: 10s
+oneagent_loaded: yes; KC_DB_POOL_MAX_SIZE: 20
+baseline: 2026-12-06T22:32:49Z -> 2026-12-06T22:42:49Z
+freeze:   2026-12-06T22:42:49Z -> 2026-12-06T22:49:49Z (postgres paused 420s)
+recovery: 2026-12-06T22:49:49Z -> 2026-12-06T22:54:49Z
+client baseline: requests 60, codes {'200': 60}, p50 0.055s, p95 0.084s, max 0.088s
+client freeze:   requests 42, codes {'000': 2, '500': 40}, p50 5.038s, p95 5.058s, max 30.001s
+client recovery: requests 30, codes {'200': 30}, p50 0.052s, p95 0.071s, max 0.176s
+prometheus 20s before resume: active connections 2, waiting 0
+prometheus alerts firing at any point in freeze window: KeycloakDbConnectionsHeld
+keycloak 'acquisition timeout' log lines during freeze: 135
+dynatrace: pull with dynatrace/export.sh for 2026-12-06T22:32:49Z .. 2026-12-06T22:54:49Z (needs DT_READ_TOKEN)
+finding: one login every 10 s did not turn the freeze into a pure hang either. The first 2 logins of the freeze hung until the
+      client gave up (30 s, code 000; they hold the 2 open connections), every later login got HTTP 500 after ~5 s (acquisition timeout).
+      Open question: the db-freeze-matrix pool-20 runs (one account, curl limit 8 s, 8 requests) all hung. Neither pool size (2 vs 20)
+      nor load (1/s vs 1/10 s) reproduces that here; how many idle connections the pool held at freeze time is the next candidate.

@@ -1,0 +1,14 @@
+label: pool2-errors-1
+oneagent_loaded: yes; KC_DB_POOL_MAX_SIZE: 2
+baseline: 2026-12-06T22:04:58Z -> 2026-12-06T22:19:58Z
+freeze:   2026-12-06T22:19:58Z -> 2026-12-06T22:26:59Z (postgres paused 420s)
+recovery: 2026-12-06T22:26:59Z -> 2026-12-06T22:31:58Z
+client baseline: requests 898, codes {'200': 898}, p50 0.042s, p95 0.055s, max 0.170s
+client freeze:   requests 415, codes {'000': 1, '200': 1, '500': 413}, p50 5.031s, p95 5.037s, max 30.002s
+client recovery: requests 303, codes {'200': 303}, p50 0.039s, p95 0.056s, max 4.409s
+prometheus 20s before resume: active connections 1, waiting 0
+prometheus alerts firing at any point in freeze window: KeycloakDbConnectionsHeld
+keycloak 'acquisition timeout' log lines during freeze: 1239
+dynatrace: pull with dynatrace/export.sh for 2026-12-06T22:04:58Z .. 2026-12-06T22:31:58Z (needs DT_READ_TOKEN)
+note: run started before dt-run.sh recorded the load interval; it was 1 s (default).
+finding: same outcome as freeze-pool20-1 (pool 20): 413 of 415 logins HTTP 500 after ~5 s; pool size alone did not change the shape under steady load.

@@ -22,6 +22,7 @@ acq=$(docker logs --since "$t1" --until "$t2" nobetci-keycloak-1 2>&1 | grep -c 
 stats() { python3 scripts/load-stats.py "$load" "$1" "$2"; }
 {
   echo "label: $label"
+  echo "load interval: ${LOAD_INTERVAL:-1}s"
   echo "oneagent_loaded: $([ "$agent" -gt 0 ] && echo yes || echo no); KC_DB_POOL_MAX_SIZE: $pool"
   echo "baseline: $t0 -> $t1"
   echo "freeze:   $t1 -> $t2 (postgres paused ${freeze}s)"
