@@ -56,6 +56,8 @@ Graylog: http://localhost:9001 · Keycloak: http://localhost:8080 · Prometheus:
 
 Runbooks for each alert are in [`runbooks/`](runbooks).
 
+The two database freezes written as ITIL records (two incidents, one problem, one change with its test runs) are in [`docs/itil/`](docs/itil/README.md).
+
 One finding from building this: a post-deployment check that logs in with one account in parallel locks that account, because Keycloak's brute-force protection treats fast parallel logins as an attack. The check uses ten separate accounts for that reason.
 
 ## Tests
