@@ -53,6 +53,7 @@ Graylog: http://localhost:9001 · Keycloak: http://localhost:8080 · Prometheus:
 | `make graylog-outage` | Graylog stopped for 5 min while 30 marked failed logins are sent (logs pass through Kafka) | 2026-12-08, 2 runs: Kafka lag held at 30, back to 0 within 15 s of restart; 30/30 lines indexed, ~297 s late; the burst alert still fired, ~5 min after the event. [Output](docs/examples/kafka-buffer/) |
 | `make elk` | Logstash reads the same Kafka topic as a second consumer group, into Elasticsearch | 2026-12-08: Kafka 1719 = Graylog 1719 = Elasticsearch 1719; same counts for the marker (30) and `LOGIN_ERROR` (254). Without a document id, a red index during the first bulk left 500 records stored twice; a fingerprint id fixed it. [Comparison](docs/examples/graylog-vs-elk/) |
 | `make weblogic-db-freeze` | WebLogic 14.1.2 with a JDBC pool on PostgreSQL; database frozen 120 s, 8 requests | 2026-12-08, 2 runs: 7 of 8 requests got 500 within 5-12 s, 1 hung 121 s and then succeeded; server health stayed `ok`, only the thread pool went `warn` with 1 stuck thread at +69 s (StuckThreadMaxTime 60 s); no restart needed. [Output](docs/examples/weblogic-db-freeze/) |
+| `make grafana` | Provisioned login-health dashboard; PostgreSQL paused 120 s with a warm pool | 2026-12-08: `up=1` throughout the freeze; in flight peaked at 3, active DB connections reached 9, waiting stayed 0. Clients: 9 timeouts and 3 HTTP 500; recovery 15/15 HTTP 200. [Dashboard and samples](docs/examples/grafana/) |
 
 Runbooks for each alert are in [`runbooks/`](runbooks).
 

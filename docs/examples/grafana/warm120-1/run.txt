@@ -1,0 +1,19 @@
+label: warm120-1
+load interval: 10s
+oneagent_loaded: no; KC_DB_POOL_MAX_SIZE: 20
+baseline: 2026-12-08T20:49:14Z -> 2026-12-08T20:54:42Z
+freeze:   2026-12-08T20:54:42Z -> 2026-12-08T20:56:42Z (postgres paused 120s)
+recovery: 2026-12-08T20:56:42Z -> 2026-12-08T20:59:14Z
+client baseline: requests 33, codes {'200': 33}, p50 0.052s, p95 0.076s, max 0.111s
+client freeze:   requests 12, codes {'000': 9, '500': 3}, p50 30.002s, p95 30.003s, max 30.003s
+client recovery: requests 15, codes {'200': 15}, p50 0.049s, p95 0.087s, max 0.087s
+pool at freeze start: idle 10, max used so far 10; prewarm: 1
+prometheus 20s before resume: active connections 9, waiting 0
+prometheus alerts firing at any point in freeze window: KeycloakDbConnectionsHeld KeycloakDbConnectionsHeldFast
+keycloak 'acquisition timeout' log lines during freeze: 9
+dynatrace: pull with dynatrace/export.sh for 2026-12-08T20:49:14Z .. 2026-12-08T20:59:14Z (needs DT_READ_TOKEN)
+alert timing (ALERTS series, scripts/alert-timing.py):
+  pending: KeycloakDbConnectionsHeld 20:55:52Z -> 20:56:17Z (first seen 70 s after freeze start, 5 s steps)
+  pending: KeycloakDbConnectionsHeldFast 20:55:22Z -> 20:55:32Z (first seen 40 s after freeze start, 5 s steps)
+  firing: KeycloakDbConnectionsHeld 20:56:22Z -> 20:56:52Z (first seen 100 s after freeze start, 5 s steps)
+  firing: KeycloakDbConnectionsHeldFast 20:55:37Z -> 20:56:52Z (first seen 55 s after freeze start, 5 s steps)

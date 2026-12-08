@@ -1,0 +1,23 @@
+Dashboard capture: http://localhost:3000/d/login-health?from=1796762880000&to=1796763600000&kiosk
+Alerts
+2026-12-08 20:48:00 to 2026-12-08 21:00:00
+UTC
+Refresh
+10s
+Keycloak up (what the classic health check sees)
+up
+Logins finished, by HTTP status (increase over $__rate_interval)
+200
+500
+RESET
+Requests in flight
+in flight
+Database connections
+in use
+idle
+waiting for a connection
+Longest completed login (exported maximum)
+max
+Prometheus alerts firing
+KeycloakDbConnectionsHeld
+KeycloakDbConnectionsHeldFast

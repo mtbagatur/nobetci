@@ -5,7 +5,7 @@
 # Writes docs/examples/dynatrace-runs/<label>/{run.txt,load.txt}
 set -uo pipefail
 label=$1; base=${2:-600}; freeze=${3:-360}; rec=${4:-300}
-dir=docs/examples/dynatrace-runs/$label; mkdir -p "$dir"
+dir=${OUTDIR:-docs/examples/dynatrace-runs}/$label; mkdir -p "$dir"
 load=$dir/load.txt; : >"$load"
 prom() { curl -s 'http://localhost:9090/api/v1/query' --data-urlencode "query=$1" | python3 -c 'import json,sys; r=json.load(sys.stdin)["data"]["result"]; print(r[0]["value"][1] if r else "none")'; }
 alerts_fired() { curl -s 'http://localhost:9090/api/v1/query' --data-urlencode "query=max_over_time(ALERTS{alertstate=\"firing\"}[$1])" | python3 -c 'import json,sys; print(" ".join(sorted(r["metric"]["alertname"] for r in json.load(sys.stdin)["data"]["result"])) or "none")'; }
