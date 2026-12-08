@@ -1,0 +1,11 @@
+label: control-1
+marker: username prefix n6control1160620-, 30 failed logins from one address
+graylog down for: 0s
+start: 2026-12-08T13:06:20.731Z  kafka: committed=1575 end=1575 lag=0
+burst sent: 2026-12-08T13:06:23.229Z -> 2026-12-08T13:06:25.161Z
+marked lines found in index: 30 of 30
+delay log->graylog (s): min 0.1  median 0.6  max 1.1
+graylog alerts created since start: 2
+   login-failure-burst: 172.21.0.1 - count()=25.0 | window 2026-12-08 13:05:25.814 -> 2026-12-08 13:06:25.814 | created 2026-12-08 13:06:25.891
+   login-failure-burst: 172.21.0.1 - count()=30.0 | window 2026-12-08 13:05:55.814 -> 2026-12-08 13:06:55.814 | created 2026-12-08 13:06:56.085
+end: 2026-12-08T13:08:55.553Z

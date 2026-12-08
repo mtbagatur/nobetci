@@ -1,4 +1,4 @@
-.PHONY: up setup test burst db-outage bad-release down reports
+.PHONY: up setup test burst db-outage bad-release graylog-outage down reports
 
 up:            ## start the whole stack
 	docker compose up -d --build
@@ -12,6 +12,8 @@ db-outage:     ## scenario 2: database frozen for 75 seconds
 	scripts/db-outage.sh 75
 bad-release:   ## scenario 3: a release that cannot become ready, rolled back automatically
 	scripts/deploy.sh 1
+graylog-outage: ## scenario 4: Graylog down for 5 min, logs wait in Kafka
+	scripts/graylog-outage.sh outage300 300 30
 reports:       ## list generated incident reports
 	@ls -1 reports
 down:          ## stop everything (data is kept)

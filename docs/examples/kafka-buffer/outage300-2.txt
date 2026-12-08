@@ -1,0 +1,23 @@
+label: outage300-2
+marker: username prefix n6outage3002161709-, 30 failed logins from one address
+graylog down for: 300s
+start: 2026-12-08T13:17:09.347Z  kafka: committed=1635 end=1635 lag=0
+graylog stopped: 2026-12-08T13:17:18.146Z  kafka: committed=1635 end=1635 lag=0
+burst sent: 2026-12-08T13:17:39.630Z -> 2026-12-08T13:17:40.800Z
+  during outage 2026-12-08T13:18:10.804Z  kafka: committed=1635 end=1665 lag=30
+  during outage 2026-12-08T13:18:42.394Z  kafka: committed=1635 end=1665 lag=30
+  during outage 2026-12-08T13:19:13.893Z  kafka: committed=1635 end=1665 lag=30
+  during outage 2026-12-08T13:19:45.363Z  kafka: committed=1635 end=1665 lag=30
+  during outage 2026-12-08T13:20:16.961Z  kafka: committed=1635 end=1665 lag=30
+  during outage 2026-12-08T13:20:48.558Z  kafka: committed=1635 end=1665 lag=30
+  during outage 2026-12-08T13:21:20.169Z  kafka: committed=1635 end=1665 lag=30
+  during outage 2026-12-08T13:21:51.780Z  kafka: committed=1635 end=1665 lag=30
+  during outage 2026-12-08T13:22:23.434Z  kafka: committed=1635 end=1665 lag=30
+graylog started: 2026-12-08T13:22:25.371Z
+lag back to 0: 2026-12-08T13:22:40.045Z (15s after start)  kafka: committed=1665 end=1665 lag=0
+marked lines found in index: 30 of 30
+delay log->graylog (s): min 296.4  median 297.0  max 297.5
+graylog alerts created since start: 2
+   login-failure-burst: 172.21.0.1 - count()=30.0 | window 2026-12-08 13:16:55.814 -> 2026-12-08 13:17:55.814 | created 2026-12-08 13:22:44.157
+   login-failure-burst: 172.21.0.1 - count()=30.0 | window 2026-12-08 13:17:25.814 -> 2026-12-08 13:18:25.814 | created 2026-12-08 13:22:44.250
+end: 2026-12-08T13:25:11.686Z
