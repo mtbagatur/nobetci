@@ -3,3 +3,6 @@ reports/
 __pycache__/
 .pytest_cache/
 .release
+weblogic/drivers/*.jar
+weblogic/local.properties
+weblogic/local-db.properties

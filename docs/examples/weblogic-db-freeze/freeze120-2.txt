@@ -1,0 +1,46 @@
+label: freeze120-2  freeze: 120s  clients: 8  (pool max 5, reserve timeout 10s, StuckThreadMaxTime 60s)
+15:10:03 before: server=RUNNING health=ok | threads health=ok stuck=0 hogging=0 total=13 pending=0 | ds state=Running active=0 waiting=0 waitFailTotal=2 failedReserve=7 capacity=1
+15:10:03 baseline request: 200 0.006310 ok db_time=2026-12-08 15:10:03.911979+00 ms=2
+15:10:04 postgres paused
+15:10:22 +18s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:10:32 +28s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:10:42 +38s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:10:52 +48s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:11:03 +59s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:11:13 +69s: server=RUNNING health=ok | threads health=warn stuck=1 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:11:23 +79s: server=RUNNING health=ok | threads health=warn stuck=1 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:11:33 +89s: server=RUNNING health=ok | threads health=warn stuck=1 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:11:44 +100s: server=RUNNING health=ok | threads health=warn stuck=1 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:11:54 +110s: server=RUNNING health=ok | threads health=warn stuck=1 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:12:04 +120s: server=RUNNING health=ok | threads health=warn stuck=1 hogging=1 total=13 pending=0 | ds state=Running active=1 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:12:04 postgres unpaused (+120s)
+15:12:14 +130s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=0 total=13 pending=0 | ds state=Running active=0 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:12:25 +141s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=0 total=13 pending=0 | ds state=Running active=0 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:12:35 +151s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=0 total=13 pending=0 | ds state=Running active=0 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:12:45 +161s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=0 total=13 pending=0 | ds state=Running active=0 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:12:55 +171s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=0 total=13 pending=0 | ds state=Running active=0 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+15:13:06 +182s: server=RUNNING health=ok | threads health=ok stuck=0 hogging=0 total=13 pending=0 | ds state=Running active=0 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+requests sent during freeze (client, ended +s after pause, http code, seconds, body):
+  #1 +120s -> 200 120.730092s ok db_time 
+  #2 +6s -> 500 5.010977s Exception: Exception: 
+  #3 +10s -> 500 8.190401s Exception: Exception: 
+  #4 +15s -> 500 12.179605s Exception: ResourceLimitException 
+  #5 +10s -> 500 6.182387s Exception: Exception: 
+  #6 +10s -> 500 5.177948s Exception: Exception: 
+  #7 +11s -> 500 5.013369s Exception: Exception: 
+  #8 +17s -> 500 10.007269s Exception: ResourceLimitException 
+15:13:06 after request: 200 0.006221 ok db_time=2026-12-08 15:13:06.313231+00 ms=2
+15:13:06 after: server=RUNNING health=ok | threads health=ok stuck=0 hogging=0 total=13 pending=0 | ds state=Running active=0 waiting=0 waitFailTotal=4 failedReserve=14 capacity=1
+server log lines since start, by message id:
+        2 <BEA-000337>
+        1 <BEA-000339>
+        1 <BEA-000627>
+        1 <BEA-000642>
+        5 <BEA-001129>
+        5 <BEA-001156>
+        1 <BEA-002959>
+        7 <BEA-101017>
+        2 <BEA-310002>
+  <BEA-000337> <[STUCK] ExecuteThread: '0' for queue: 'weblogic.kernel.Default (self-tuning)' has been busy for "64" seconds working on the request "Http Request Information: weblogic.se
+  <BEA-000337> <[STUCK] ExecuteThread: '0' for queue: 'weblogic.kernel.Default (self-tuning)' has been busy for "74" seconds working on the request "Http Request Information: weblogic.se
+  (log summary regenerated after the run: AdminServer.log rotated during it, files AdminServer.log, .log00001, .log00002)

@@ -1,0 +1,31 @@
+# WebLogic add-on (N11): one Admin Server with a JDBC data source on the lab PostgreSQL.
+# Needs: docker login container-registry.oracle.com (Oracle account, accept the image terms),
+#        scripts/weblogic-setup.sh once (driver jar, local passwords, database role).
+# Use: docker compose -f compose.yaml -f compose.weblogic.yaml up -d postgres weblogic
+services:
+  wls-init:
+    image: busybox:1.36
+    command: ["sh", "-c", "chown 1000:0 /u01/oracle/user_projects"]   # the image runs as user oracle
+    volumes: [wlsdomain:/u01/oracle/user_projects]
+    restart: "no"
+
+  weblogic:
+    image: container-registry.oracle.com/middleware/weblogic:${WLS_TAG:-14.1.2.0-generic-jdk17-ol9}
+    environment:
+      PRODUCTION_MODE: dev              # dev mode: autodeploy folder is watched
+      ADMINISTRATION_PORT_ENABLED: "false"
+      PRE_CLASSPATH: /drivers/postgresql.jar
+      USER_MEM_ARGS: -Xms512m -Xmx768m -Djava.security.egd=file:/dev/./urandom
+    volumes:
+      - ./weblogic/local.properties:/u01/oracle/properties/domain.properties:ro
+      - ./weblogic/local-db.properties:/u01/oracle/properties/db.properties:ro
+      - ./weblogic/drivers:/drivers:ro
+      - ./weblogic:/setup:ro
+      - wlsdomain:/u01/oracle/user_projects
+    ports: ["7001:7001"]
+    depends_on:
+      postgres: {condition: service_healthy}
+      wls-init: {condition: service_completed_successfully}
+
+volumes:
+  wlsdomain:
