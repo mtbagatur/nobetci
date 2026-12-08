@@ -1,0 +1,14 @@
+cd triage && python3 -m unittest -q
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+python3 -m unittest discover -s graylog -q
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+updated alert query: error-spike
+Shell syntax, Python compilation and git diff whitespace checks passed.
+Public text scan passed; no employer/personal names, credential patterns found.
+Compose project nobetci: zero running containers after stop.

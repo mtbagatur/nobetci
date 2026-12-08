@@ -1,0 +1,6 @@
+Baseline error-spike window (UTC): 2026-12-08 15:26:25.000 .. 2026-12-08 15:27:25.000; lower inclusive, upper exclusive
+Source: local graylog_* indices via OpenSearch _count; no log bodies exported.
+original: 23; query: log_level:ERROR
+db_subset: 7; query: log_level:ERROR AND (message:"Acquisition timeout" OR message:"Connection refused" OR message:"Unable to acquire JDBC Connection" OR message:"connection attempt failed" OR message:"terminating connection")
+after_exclusion: 16; query: log_level:ERROR AND NOT (message:"Acquisition timeout" OR message:"Connection refused" OR message:"Unable to acquire JDBC Connection" OR message:"connection attempt failed" OR message:"terminating connection")
+This checks historical query counts. A new non-database ERROR burst was not injected.

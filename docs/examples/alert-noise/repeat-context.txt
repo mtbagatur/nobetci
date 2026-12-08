@@ -1,0 +1,17 @@
+Before database pause (UTC): 2026-12-08T21:43:35.786756+00:00
+up{job="keycloak"}: [[1796766215.809, "1"]]
+sum(agroal_active_count): [[1796766215.811, "0"]]
+sum(agroal_available_count): [[1796766215.812, "2"]]
+sum(agroal_awaiting_count): [[1796766215.813, "0"]]
+
+During database pause (UTC): 2026-12-08T21:44:46.651670+00:00
+up{job="keycloak"}: [[1796766286.673, "1"]]
+sum(agroal_active_count): [[1796766286.675, "2"]]
+sum(agroal_available_count): [[1796766286.676, "0"]]
+sum(agroal_awaiting_count): [[1796766286.677, "0"]]
+
+After database resumed (UTC): 2026-12-08T21:48:22.535305+00:00
+up{job="keycloak"}: [[1796766502.556, "1"]]
+sum(agroal_active_count): [[1796766502.557, "0"]]
+sum(agroal_available_count): [[1796766502.558, "2"]]
+sum(agroal_awaiting_count): [[1796766502.559, "0"]]

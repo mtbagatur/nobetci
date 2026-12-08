@@ -1,0 +1,18 @@
+label: fix-exclude-db-repeat
+start: 2026-12-08T21:35:57Z
+incident 1: 21:35:57 login burst (30 failed logins)
+incident 2: 21:43:58 database frozen 75 s
+incident 2 over: 21:45:15
+end: 21:50:15
+graylog events since start (time created | definition | window):
+   21:36:05 | login-failure-burst | 21:35:05 -> 21:36:05
+   21:36:35 | login-failure-burst | 21:35:35 -> 21:36:35
+   21:44:35 | database-unavailable | 21:43:35 -> 21:44:35
+   21:45:05 | database-unavailable | 21:44:05 -> 21:45:05
+   21:45:35 | database-unavailable | 21:44:35 -> 21:45:35
+   21:46:05 | database-unavailable | 21:45:05 -> 21:46:05
+events per definition: {'login-failure-burst': 2, 'database-unavailable': 4}
+triage reports since start:
+   20261208T213606Z-login-failure-burst.md
+   20261208T214436Z-database-unavailable.md
+reports: 2

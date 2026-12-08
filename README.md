@@ -45,7 +45,7 @@ Graylog: http://localhost:9001 · Keycloak: http://localhost:8080 · Prometheus:
 
 ## Scenarios
 
-| Command | What happens | Result on 2026-12-03 |
+| Command | What happens | Recorded result |
 |---|---|---|
 | `make burst` | 30 failed logins against two accounts | Report 23 s after the first failed login: one source address, two accounts, brute-force lockout detected. [Report](docs/examples/login-failure-burst.md) |
 | `make db-outage` | PostgreSQL frozen for 75 s | Logins return 500; alert from `Acquisition timeout` and `connection attempt failed` lines; Keycloak recovers without a restart. [Report](docs/examples/database-unavailable.md), [postmortem](docs/postmortem-database-outage.md) |
@@ -54,6 +54,7 @@ Graylog: http://localhost:9001 · Keycloak: http://localhost:8080 · Prometheus:
 | `make elk` | Logstash reads the same Kafka topic as a second consumer group, into Elasticsearch | 2026-12-08: Kafka 1719 = Graylog 1719 = Elasticsearch 1719; same counts for the marker (30) and `LOGIN_ERROR` (254). Without a document id, a red index during the first bulk left 500 records stored twice; a fingerprint id fixed it. [Comparison](docs/examples/graylog-vs-elk/) |
 | `make weblogic-db-freeze` | WebLogic 14.1.2 with a JDBC pool on PostgreSQL; database frozen 120 s, 8 requests | 2026-12-08, 2 runs: 7 of 8 requests got 500 within 5-12 s, 1 hung 121 s and then succeeded; server health stayed `ok`, only the thread pool went `warn` with 1 stuck thread at +69 s (StuckThreadMaxTime 60 s); no restart needed. [Output](docs/examples/weblogic-db-freeze/) |
 | `make grafana` | Provisioned login-health dashboard; PostgreSQL paused 120 s with a warm pool | 2026-12-08: `up=1` throughout the freeze; in flight peaked at 3, active DB connections reached 9, waiting stayed 0. Clients: 9 timeouts and 3 HTTP 500; recovery 15/15 HTTP 200. [Dashboard and samples](docs/examples/grafana/) |
+| `make alert-noise` | Failed-login burst, then a database pause; count events and reports separately | 2026-12-08: longer evaluation/grace reduced events from 6 to 4, reports stayed at 3. Excluding known DB phrases from error-spike gave 6 events and 2 reports for 2 incidents. [Runs and limits](docs/examples/alert-noise/) |
 
 Runbooks for each alert are in [`runbooks/`](runbooks).
 
@@ -68,6 +69,8 @@ make test
 ```
 
 Six unit tests cover the evidence rules: every finding cites existing evidence, unknown alerts are reported as unclassified, failed metric readings are stated, uncited or invented model sentences are dropped, and log text cannot break the report table.
+
+An additional regression test checks that an existing error-spike definition is updated once, preserving its timing and notification settings.
 
 ## Limits
 

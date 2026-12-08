@@ -1,0 +1,17 @@
+label: tuned-60s-grace600
+start: 15:32:22
+incident 1: 15:32:22 login burst (30 failed logins)
+incident 2: 15:40:23 database frozen 75 s
+incident 2 over: 15:41:44
+end: 15:46:44
+graylog events since start (time created | definition | window):
+   15:33:21 | login-failure-burst | 15:32:21 -> 15:33:21
+   15:41:21 | database-unavailable | 15:40:21 -> 15:41:21
+   15:41:21 | error-spike | 15:40:21 -> 15:41:21
+   15:42:21 | database-unavailable | 15:41:21 -> 15:42:21
+events per definition: {'login-failure-burst': 1, 'database-unavailable': 2, 'error-spike': 1}
+triage reports since start:
+   20261208T153322Z-login-failure-burst.md
+   20261208T154127Z-database-unavailable.md
+   20261208T154127Z-error-spike.md
+reports: 3

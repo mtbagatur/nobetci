@@ -1,0 +1,113 @@
+{
+  "captured_at_utc": "2026-12-08T21:38:19.769Z",
+  "definitions": [
+    {
+      "title": "login-failure-burst",
+      "config": {
+        "query": "event_type:LOGIN_ERROR",
+        "conditions": {
+          "expression": {
+            "expr": ">",
+            "left": {
+              "expr": "number-ref",
+              "ref": "count-"
+            },
+            "right": {
+              "expr": "number",
+              "value": 10
+            }
+          }
+        },
+        "search_within_ms": {
+          "high": 0,
+          "low": 60000,
+          "unsigned": false
+        },
+        "execute_every_ms": {
+          "high": 0,
+          "low": 30000,
+          "unsigned": false
+        }
+      },
+      "notification_settings": {
+        "grace_period_ms": {
+          "high": 0,
+          "low": 120000,
+          "unsigned": false
+        }
+      }
+    },
+    {
+      "title": "database-unavailable",
+      "config": {
+        "query": "log_level:(ERROR OR FATAL OR WARN) AND (message:\"Acquisition timeout\" OR message:\"Connection refused\" OR message:\"Unable to acquire JDBC Connection\" OR message:\"connection attempt failed\" OR message:\"terminating connection\")",
+        "conditions": {
+          "expression": {
+            "expr": ">",
+            "left": {
+              "expr": "number-ref",
+              "ref": "count-"
+            },
+            "right": {
+              "expr": "number",
+              "value": 0
+            }
+          }
+        },
+        "search_within_ms": {
+          "high": 0,
+          "low": 60000,
+          "unsigned": false
+        },
+        "execute_every_ms": {
+          "high": 0,
+          "low": 30000,
+          "unsigned": false
+        }
+      },
+      "notification_settings": {
+        "grace_period_ms": {
+          "high": 0,
+          "low": 120000,
+          "unsigned": false
+        }
+      }
+    },
+    {
+      "title": "error-spike",
+      "config": {
+        "query": "log_level:ERROR AND NOT (message:\"Acquisition timeout\" OR message:\"Connection refused\" OR message:\"Unable to acquire JDBC Connection\" OR message:\"connection attempt failed\" OR message:\"terminating connection\")",
+        "conditions": {
+          "expression": {
+            "expr": ">",
+            "left": {
+              "expr": "number-ref",
+              "ref": "count-"
+            },
+            "right": {
+              "expr": "number",
+              "value": 20
+            }
+          }
+        },
+        "search_within_ms": {
+          "high": 0,
+          "low": 60000,
+          "unsigned": false
+        },
+        "execute_every_ms": {
+          "high": 0,
+          "low": 30000,
+          "unsigned": false
+        }
+      },
+      "notification_settings": {
+        "grace_period_ms": {
+          "high": 0,
+          "low": 120000,
+          "unsigned": false
+        }
+      }
+    }
+  ]
+}

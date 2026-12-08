@@ -69,21 +69,31 @@ def ensure_notification():
     })["id"]
 
 
+DB_ERRORS = ('(message:"Acquisition timeout" OR message:"Connection refused" OR message:"Unable to acquire JDBC Connection"'
+             ' OR message:"connection attempt failed" OR message:"terminating connection")')
+
 DEFINITIONS = [
     # (title, description, priority, query, group_by, threshold, window_ms)
     ("login-failure-burst", "More than 10 failed logins from one address within a minute", 2,
      "event_type:LOGIN_ERROR", ["event_ipAddress"], 10, 60_000),
     ("database-unavailable", "Keycloak logs database connection failures", 3,
-     'log_level:(ERROR OR FATAL OR WARN) AND (message:"Acquisition timeout" OR message:"Connection refused" OR message:"Unable to acquire JDBC Connection" OR message:"connection attempt failed" OR message:"terminating connection")', [], 0, 60_000),
-    ("error-spike", "More than 20 ERROR lines within a minute", 2,
-     "log_level:ERROR", [], 20, 60_000),
+     f'log_level:(ERROR OR FATAL OR WARN) AND {DB_ERRORS}', [], 0, 60_000),
+    # Exclude the known DB phrases: both rules reported the same freeze in the baseline run.
+    # Other DB-related ERROR lines can remain; see the residual counts in docs/examples/alert-noise/.
+    ("error-spike", "More than 20 ERROR lines within a minute, database connection failures excluded", 2,
+     f"log_level:ERROR AND NOT {DB_ERRORS}", [], 20, 60_000),
 ]
 
 
 def ensure_definitions(notification_id):
-    existing = {d["title"] for d in call("GET", "/events/definitions?per_page=100")["event_definitions"]}
+    existing = {d["title"]: d for d in call("GET", "/events/definitions?per_page=100")["event_definitions"]}
     for title, description, priority, query, group_by, threshold, window in DEFINITIONS:
         if title in existing:
+            d = existing[title]
+            if d["config"].get("query") != query or d.get("description") != description:
+                d["config"]["query"], d["description"] = query, description
+                call("PUT", f"/events/definitions/{d['id']}?schedule=true", d)
+                print(f"updated alert query: {title}")
             continue
         call("POST", "/events/definitions?schedule=true", {
             "title": title, "description": description, "priority": priority, "alert": True,

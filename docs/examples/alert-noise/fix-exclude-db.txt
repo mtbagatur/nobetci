@@ -1,0 +1,18 @@
+label: fix-exclude-db
+start: 20:23:57
+incident 1: 20:23:57 login burst (30 failed logins)
+incident 2: 20:31:59 database frozen 75 s
+incident 2 over: 20:33:16
+end: 20:38:16
+graylog events since start (time created | definition | window):
+   20:24:05 | login-failure-burst | 20:23:05 -> 20:24:05
+   20:24:35 | login-failure-burst | 20:23:35 -> 20:24:35
+   20:32:35 | database-unavailable | 20:31:35 -> 20:32:35
+   20:33:05 | database-unavailable | 20:32:05 -> 20:33:05
+   20:33:35 | database-unavailable | 20:32:35 -> 20:33:35
+   20:34:05 | database-unavailable | 20:33:05 -> 20:34:05
+events per definition: {'login-failure-burst': 2, 'database-unavailable': 4}
+triage reports since start:
+   20261208T202406Z-login-failure-burst.md
+   20261208T203235Z-database-unavailable.md
+reports: 2
