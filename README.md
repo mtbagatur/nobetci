@@ -51,6 +51,7 @@ Graylog: http://localhost:9001 · Keycloak: http://localhost:8080 · Prometheus:
 | `make db-outage` | PostgreSQL frozen for 75 s | Logins return 500; alert from `Acquisition timeout` and `connection attempt failed` lines; Keycloak recovers without a restart. [Report](docs/examples/database-unavailable.md), [postmortem](docs/postmortem-database-outage.md) |
 | `make bad-release` | Deploys a database pool size of 1 | Keycloak never becomes ready; `scripts/deploy.sh` rolls back and the post-deployment check passes 10/10 logins. [Output](docs/examples/bad-release.txt) |
 | `make graylog-outage` | Graylog stopped for 5 min while 30 marked failed logins are sent (logs pass through Kafka) | 2026-12-08, 2 runs: Kafka lag held at 30, back to 0 within 15 s of restart; 30/30 lines indexed, ~297 s late; the burst alert still fired, ~5 min after the event. [Output](docs/examples/kafka-buffer/) |
+| `make elk` | Logstash reads the same Kafka topic as a second consumer group, into Elasticsearch | 2026-12-08: Kafka 1719 = Graylog 1719 = Elasticsearch 1719; same counts for the marker (30) and `LOGIN_ERROR` (254). Without a document id, a red index during the first bulk left 500 records stored twice; a fingerprint id fixed it. [Comparison](docs/examples/graylog-vs-elk/) |
 
 Runbooks for each alert are in [`runbooks/`](runbooks).
 

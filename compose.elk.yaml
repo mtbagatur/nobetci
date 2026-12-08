@@ -1,0 +1,48 @@
+# ELK add-on (N9): a second reader of the same Kafka topic Graylog reads.
+# Logstash joins its own consumer group ("logstash"), so it starts from the oldest
+# record Kafka still keeps (24 h) and does not move Graylog's offsets.
+# Use: docker compose -f compose.yaml -f compose.elk.yaml up -d elasticsearch logstash kibana
+# RAM: stop graylog, opensearch and mongodb first on a small machine.
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:${ELK_VERSION:-8.17.0}
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+      # Lab disk is ~90% full; the default 90% high watermark leaves new shards unassigned (red).
+      # Absolute free-space limits instead of percentages, for this lab only.
+      cluster.routing.allocation.disk.watermark.low: 15gb
+      cluster.routing.allocation.disk.watermark.high: 10gb
+      cluster.routing.allocation.disk.watermark.flood_stage: 5gb
+    ulimits:
+      memlock: {soft: -1, hard: -1}
+    volumes: [esdata:/usr/share/elasticsearch/data]
+    healthcheck:
+      test: ["CMD-SHELL", "curl -s localhost:9200/_cluster/health | grep -qE '\"status\":\"(green|yellow)\"'"]
+      interval: 5s
+      retries: 60
+
+  logstash:
+    image: docker.elastic.co/logstash/logstash:${ELK_VERSION:-8.17.0}
+    environment:
+      LS_JAVA_OPTS: -Xms384m -Xmx384m
+      XPACK_MONITORING_ENABLED: "false"
+      PIPELINE_WORKERS: "1"
+    volumes:
+      - ./elk/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+      kafka: {condition: service_healthy}
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:${ELK_VERSION:-8.17.0}
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+      NODE_OPTIONS: --max-old-space-size=512
+    ports: ["5601:5601"]
+    depends_on:
+      elasticsearch: {condition: service_healthy}
+
+volumes:
+  esdata:

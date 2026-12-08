@@ -1,0 +1,6 @@
+run A: Logstash without document_id, ES index red at start (disk 90.7% > 90% high watermark)
+kafka: graylog group 1719/1719 lag 0; logstash group 1719/1719 lag 0
+es docs: 2219; distinct raw records (event.original): 1719; records stored twice: 500
+duplicated records: oldest in topic, 2026-12-03 14:06:15 -> 14:33:51 UTC
+logstash log: 2x 'Elasticsearch Unreachable' at 13:55:02 UTC, then 'Retrying failed action {:status=>503}' to keycloak-logs-2026.12.03
+es allocation explain: disk_threshold NO, 'above the high watermark ... actual used: [90.7%]'
