@@ -1,0 +1,16 @@
+FIRST                  LAST                   COUNT   OBJECT                      REASON              MESSAGE
+2026-12-09T09:51:53Z   2026-12-09T09:51:53Z   1       postgres                    ScalingReplicaSet   Scaled up replica set postgres-56f45479c4 from 0 to 1
+2026-12-09T09:51:53Z   2026-12-09T09:51:53Z   1       postgres-56f45479c4         SuccessfulCreate    Created pod: postgres-56f45479c4-6ls5d
+2026-12-09T09:51:53Z   2026-12-09T09:51:53Z   1       postgres-56f45479c4-6ls5d   Scheduled           Successfully assigned nobetci/postgres-56f45479c4-6ls5d to nobetci-control-plane
+2026-12-09T09:51:54Z   2026-12-09T09:51:54Z   1       postgres-56f45479c4-6ls5d   Created             Created container: postgres
+2026-12-09T09:51:54Z   2026-12-09T09:51:54Z   1       postgres-56f45479c4-6ls5d   Started             Started container postgres
+2026-12-09T09:51:54Z   2026-12-09T09:51:54Z   1       postgres-56f45479c4-6ls5d   Pulled              Container image "postgres:16" already present on machine
+2026-12-09T09:51:56Z   2026-12-09T09:51:56Z   1       keycloak-776b79fb79-88r2f   Scheduled           Successfully assigned nobetci/keycloak-776b79fb79-88r2f to nobetci-control-plane
+2026-12-09T09:51:56Z   2026-12-09T09:51:56Z   1       keycloak-776b79fb79         SuccessfulCreate    Created pod: keycloak-776b79fb79-88r2f
+2026-12-09T09:51:56Z   2026-12-09T09:51:56Z   1       keycloak                    ScalingReplicaSet   Scaled up replica set keycloak-776b79fb79 from 0 to 1
+2026-12-09T09:51:57Z   2026-12-09T09:51:57Z   1       keycloak-776b79fb79-88r2f   Pulled              Container image "quay.io/keycloak/keycloak:26.0" already present on machine
+2026-12-09T09:51:57Z   2026-12-09T09:51:57Z   1       keycloak-776b79fb79-88r2f   Created             Created container: keycloak
+2026-12-09T09:51:58Z   2026-12-09T09:51:58Z   1       keycloak-776b79fb79-88r2f   Started             Started container keycloak
+2026-12-09T09:52:01Z   2026-12-09T09:52:56Z   12      keycloak-776b79fb79-88r2f   Unhealthy           Startup probe failed: Get "http://10.244.0.12:9000/health/started": dial tcp 10.244.0.12:9000: connect: connection refused
+2026-12-09T09:53:38Z   2026-12-09T09:53:38Z   1       keycloak-776b79fb79-88r2f   Unhealthy           Readiness probe failed: Get "http://10.244.0.12:9000/health/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+2026-12-09T09:53:38Z   2026-12-09T09:53:38Z   1       keycloak-776b79fb79-88r2f   Unhealthy           Liveness probe failed: Get "http://10.244.0.12:9000/health/ready": context deadline exceeded (Client.Timeout exceeded while awaiting headers)

@@ -1,0 +1,33 @@
+# PostgreSQL 16 for Keycloak. No probes: the scenario freezes this container on purpose.
+# Data is in an emptyDir; it lives as long as the pod.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: postgres, namespace: nobetci}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata: {labels: {app: postgres}}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16
+          imagePullPolicy: IfNotPresent
+          env:
+            - {name: POSTGRES_DB, value: keycloak}
+            - {name: POSTGRES_USER, value: keycloak}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: keycloak-db, key: password}}
+          ports: [{containerPort: 5432}]
+          resources:
+            requests: {memory: 128Mi, cpu: 100m}
+            limits: {memory: 256Mi}
+          volumeMounts: [{name: data, mountPath: /var/lib/postgresql/data}]
+      volumes: [{name: data, emptyDir: {}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: postgres, namespace: nobetci}
+spec:
+  selector: {app: postgres}
+  ports: [{port: 5432}]

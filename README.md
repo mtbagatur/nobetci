@@ -57,6 +57,7 @@ Graylog: http://localhost:9001 · Keycloak: http://localhost:8080 · Prometheus:
 | `make mq-consumer-stop` | IBM MQ 10.0.1.0 developer queue manager; consumer stopped 10 min, producer 10 msg/s, `MAXDEPTH` 5000 | 2026-12-09: queue full 500 s after the stop; 1001 of 9000 puts refused (HTTP 503, reason 2053); all 7999 accepted messages delivered once; queue-nearly-full alert 80 s before the first refusal. [Output](docs/examples/mq-consumer-stop/) |
 | `scripts/jenkins-gate.sh` | Jenkins LTS release-gate pipeline (no page alert firing + 10 smoke logins) run 4 times around a PostgreSQL pause | 2026-12-09: healthy run deployed; 5 s into the freeze the smoke stage blocked the deploy (0/10 logins) before any alert fired; with the 30 s alert firing the alert check blocked it in 1.3 s; after recovery it deployed again. [Output](docs/examples/jenkins-gate/) |
 | `scripts/n8n-dedup.sh` | n8n 2.16.2 alert-intake webhook: one notification per alert and service per 10 min, n8n restarted mid-storm | 2026-12-09: 37 alerts posted, 4 forwarded; after a 31 s restart the same 9 alerts forwarded 0 (seen-times kept). [Output](docs/examples/n8n-dedup/) |
+| `make k8s-probes` | Keycloak on a local kind cluster (Kubernetes 1.32), PostgreSQL frozen 120 s; liveness on `/health/live` (A) vs `/health/ready` (B) | 2026-12-09, 1 run each: `/health/ready` (database check included) stayed `UP` through the freeze, so the pod never went NotReady and B restarted nothing (0 restarts in both). Clients: 7-8 timeouts and 15-16 HTTP 500 out of 24; smoke 10/10 in the first round after the unfreeze. [Runs and limits](docs/examples/k8s-probes/) |
 | `make alert-noise` | Failed-login burst, then a database pause; count events and reports separately | 2026-12-08: longer evaluation/grace reduced events from 6 to 4, reports stayed at 3. Excluding known DB phrases from error-spike gave 6 events and 2 reports for 2 incidents. [Runs and limits](docs/examples/alert-noise/) |
 
 Runbooks for each alert are in [`runbooks/`](runbooks).
@@ -80,7 +81,7 @@ An additional regression test checks that an existing error-spike definition is 
 - Single node of everything; no TLS, no authentication on Kafka. Local use only.
 - Alert thresholds are fixed numbers, tuned for the scenarios above.
 - The triage rules cover three alerts. Anything else is reported with its evidence and marked unclassified.
-- Not tested yet on Kubernetes or OpenShift.
+- Kubernetes only on a one-node kind cluster ([k8s-probes](docs/examples/k8s-probes/)); not tested on OpenShift.
 
 ## License
 

@@ -1,0 +1,14 @@
+FIRST                  LAST                   COUNT   OBJECT                      REASON              MESSAGE
+2026-12-09T09:44:54Z   2026-12-09T09:44:54Z   1       postgres                    ScalingReplicaSet   Scaled up replica set postgres-56f45479c4 from 0 to 1
+2026-12-09T09:44:54Z   2026-12-09T09:44:54Z   1       postgres-56f45479c4         SuccessfulCreate    Created pod: postgres-56f45479c4-42k8s
+2026-12-09T09:44:55Z   2026-12-09T09:44:55Z   1       postgres-56f45479c4-42k8s   Scheduled           Successfully assigned nobetci/postgres-56f45479c4-42k8s to nobetci-control-plane
+2026-12-09T09:44:55Z   2026-12-09T09:44:55Z   1       postgres-56f45479c4-42k8s   Created             Created container: postgres
+2026-12-09T09:44:55Z   2026-12-09T09:44:55Z   1       postgres-56f45479c4-42k8s   Pulled              Container image "postgres:16" already present on machine
+2026-12-09T09:44:56Z   2026-12-09T09:44:56Z   1       keycloak                    ScalingReplicaSet   Scaled up replica set keycloak-74446776b4 from 0 to 1
+2026-12-09T09:44:56Z   2026-12-09T09:44:56Z   1       keycloak-74446776b4-fnp65   Scheduled           Successfully assigned nobetci/keycloak-74446776b4-fnp65 to nobetci-control-plane
+2026-12-09T09:44:56Z   2026-12-09T09:44:56Z   1       keycloak-74446776b4         SuccessfulCreate    Created pod: keycloak-74446776b4-fnp65
+2026-12-09T09:44:56Z   2026-12-09T09:44:56Z   1       postgres-56f45479c4-42k8s   Started             Started container postgres
+2026-12-09T09:44:58Z   2026-12-09T09:44:58Z   1       keycloak-74446776b4-fnp65   Created             Created container: keycloak
+2026-12-09T09:44:58Z   2026-12-09T09:44:58Z   1       keycloak-74446776b4-fnp65   Pulled              Container image "quay.io/keycloak/keycloak:26.0" already present on machine
+2026-12-09T09:44:59Z   2026-12-09T09:44:59Z   1       keycloak-74446776b4-fnp65   Started             Started container keycloak
+2026-12-09T09:45:02Z   2026-12-09T09:47:02Z   25      keycloak-74446776b4-fnp65   Unhealthy           Startup probe failed: Get "http://10.244.0.10:9000/health/started": dial tcp 10.244.0.10:9000: connect: connection refused

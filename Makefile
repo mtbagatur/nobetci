@@ -1,4 +1,4 @@
-.PHONY: up setup test burst db-outage bad-release graylog-outage alert-noise elk grafana mq mq-consumer-stop jenkins n8n weblogic weblogic-db-freeze down reports
+.PHONY: up setup test burst db-outage bad-release graylog-outage alert-noise elk grafana mq mq-consumer-stop jenkins n8n weblogic weblogic-db-freeze k8s-probes down reports
 
 up:            ## start the whole stack
 	docker compose up -d --build
@@ -37,6 +37,8 @@ weblogic:      ## add-on: WebLogic Admin Server + data source (needs Oracle regi
 	docker compose -f compose.yaml -f compose.weblogic.yaml up -d postgres weblogic
 weblogic-db-freeze: ## scenario 5: database frozen 120 s under WebLogic
 	scripts/weblogic-db-freeze.sh freeze120 120 8
+k8s-probes:    ## scenario 7: kind cluster, PostgreSQL frozen 120 s, liveness on /health/live (A) vs /health/ready (B); deletes the cluster after
+	scripts/k8s-probes.sh A; scripts/k8s-probes.sh B; kind delete cluster --name nobetci
 reports:       ## list generated incident reports
 	@ls -1 reports
 down:          ## stop everything (data is kept)

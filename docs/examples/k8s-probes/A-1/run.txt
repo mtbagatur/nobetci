@@ -1,0 +1,17 @@
+label: A-1 (setup A)
+kubernetes: v1.32.2, kind node kindest/node:v1.32.2
+liveness:  {"failureThreshold":3,"httpGet":{"path":"/health/live","port":"management","scheme":"HTTP"},"periodSeconds":10,"successThreshold":1,"timeoutSeconds":2}
+readiness: {"failureThreshold":3,"httpGet":{"path":"/health/ready","port":"management","scheme":"HTTP"},"periodSeconds":5,"successThreshold":1,"timeoutSeconds":2}
+startup:   {"failureThreshold":60,"httpGet":{"path":"/health/started","port":"management","scheme":"HTTP"},"periodSeconds":5,"successThreshold":1,"timeoutSeconds":1}
+freeze method: cgroup.freeze=1 on /sys/fs/cgroup/kubelet.slice/kubelet-kubepods.slice/kubelet-kubepods-burstable.slice/kubelet-kubepods-burstable-pod1dd2e40d_8122_4459_b7dc_1dfcf2fc2b82.slice/cri-containerd-0b00f5c418c21ab724aaf434515be8c6d4e836429fcdb913c72344bd02093a3b.scope (frozen 1 2 s later)
+freeze:   2026-12-09T09:49:04Z -> 2026-12-09T09:51:05Z (120s)
+smoke 10/10: 2026-12-09T09:51:05Z, 0 s after unfreeze (1 rounds)
+end: 2026-12-09T09:51:39Z
+final restart count: 0
+client before freeze: requests 7, codes {'200': 7}, p50 0.812s, p95 1.076s, max 1.076s
+client during freeze: requests 24, codes {'000': 8, '401': 1, '500': 15}, p50 5.315s, p95 30.003s, max 30.007s
+client after unfreeze: requests 6, codes {'200': 6}, p50 0.133s, p95 0.151s, max 0.151s
+keycloak log (current + previous container): 'Acquisition timeout' 45, LOGIN_ERROR user_temporarily_disabled 14 (users:  3 username="ayse"; 4 username="mehmet"; 1 username="smoke-01"; 1 username="smoke-02"; 1 username="smoke-04"; 1 username="smoke-05"; 1 username="smoke-08"; 1 username="smoke-09"; 1 username="smoke-10";)
+health/ready samples (health.txt) by HTTP code: before {'200': 10}, freeze {'200': 42, '000': 1}, after {'200': 14}
+state changes (states.txt, sampled every ~1 s; +s from freeze start):
+  2026-12-09T09:48:34Z (-30 s) ready=true restarts=0 waiting=- ready_endpoints=1
