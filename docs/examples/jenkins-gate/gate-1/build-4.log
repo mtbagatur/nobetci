@@ -1,0 +1,34 @@
+Started by user admin
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/jenkins_home/workspace/release-gate
+[Pipeline] {
+[Pipeline] timeout
+Timeout set to expire in 5 min 0 sec
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (No page firing)
+[Pipeline] sh
++ curl -s http://prometheus:9090/api/v1/query --data-urlencode query=ALERTS{alertstate="firing",severity="page"}
++ python3 -c import json; r=json.load(open("alerts.json"))["data"]["result"]; [print("firing:", a["metric"]["alertname"]) for a in r]; raise SystemExit(1 if r else 0)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Smoke logins)
+[Pipeline] sh
++ KC_URL=http://keycloak:8080 bash /repo/scripts/smoke.sh
+smoke: 10/10 logins succeeded within 5s
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Deploy)
+[Pipeline] echo
+gate open: deploy would run here
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

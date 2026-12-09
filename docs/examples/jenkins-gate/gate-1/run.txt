@@ -1,0 +1,6 @@
+run 1 (healthy) at 2026-12-09T09:05:10Z; alerts firing at trigger: none; result: SUCCESS 1.6 s; stages: deploy ran; smoke: 10/10 logins succeeded within 5s
+postgres paused 2026-12-09T09:05:24Z
+run 2 (5 s into freeze) at 2026-12-09T09:05:29Z; alerts firing at trigger: none; result: FAILURE 7.2 s; stages: deploy skipped; smoke: 0/10 logins succeeded within 5s
+run 3 (alert firing) at 2026-12-09T09:06:30Z; alerts firing at trigger: KeycloakDbConnectionsHeldFast; result: FAILURE 1.3 s; stages: deploy skipped; firing: KeycloakDbConnectionsHeldFast
+postgres unpaused 2026-12-09T09:06:41Z
+run 4 (after recovery) at 2026-12-09T09:07:02Z; alerts firing at trigger: none; result: SUCCESS 2.4 s; stages: deploy ran; smoke: 10/10 logins succeeded within 5s

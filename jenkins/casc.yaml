@@ -1,0 +1,15 @@
+# Jenkins configured from code: no setup wizard, one local admin, one pipeline job.
+jenkins:
+  systemMessage: "nobetci lab: release gate in front of the login service"
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "${readFile:/run/secrets/jenkinsAdmin}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+jobs:
+  - file: /var/jenkins_home/casc/jobs.groovy

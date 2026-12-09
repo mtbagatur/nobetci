@@ -7,3 +7,4 @@ weblogic/drivers/*.jar
 weblogic/local.properties
 weblogic/local-db.properties
 mq/secrets/
+jenkins/secrets/
