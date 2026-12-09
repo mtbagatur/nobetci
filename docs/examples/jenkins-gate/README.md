@@ -20,7 +20,7 @@ Evidence: [run.txt](gate-1/run.txt) and the console logs `build-1.log` to `build
 
 ## What it shows
 
-The two checks cover different moments. In the first minute of a freeze no alert has fired yet (the 30 s rule needs about 55 s, see [dynatrace-runs](../dynatrace-runs/)), and only the smoke logins stop the deploy. Once the alert fires, the gate closes without sending any traffic, in 1.3 s. Neither check alone would have blocked both runs.
+The two checks cover different moments. In the first minute of a freeze no alert has fired yet (the 30 s rule needs about 55 s, see [dynatrace-runs](../dynatrace-runs/)), and only the smoke logins stop the deploy. Once the alert fires, the gate closes without sending any traffic, in 1.3 s. An alert-only gate would have let run 2 through; run 3 never reached the smoke stage, so this run does not show what smoke alone would have done there.
 
 An earlier attempt, started about two minutes after Keycloak came up, failed run 1 with 0/10 smoke logins while nothing was frozen: the first logins after a start were slower than the 5 s limit. The script now waits for one successful smoke round before run 1. A gate with a tight smoke timeout can therefore block a deploy right after a restart; that attempt was not kept as a recorded run.
 
