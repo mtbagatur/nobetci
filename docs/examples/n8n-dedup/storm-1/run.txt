@@ -1,0 +1,3 @@
+n8n restarted 2026-12-09T09:17:31Z, webhook answering again 2026-12-09T09:18:02Z
+phase A: 37 alerts posted, 37 answered 200, 4 forwarded: KeycloakDbConnectionsHeldFast/login, KeycloakDbConnectionsHeld/login, KeycloakLoginsStalled/login, KeycloakDbConnectionsHeldFast/admin
+phase B: 9 alerts posted, 9 answered 200, 0 forwarded: 

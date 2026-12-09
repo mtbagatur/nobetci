@@ -1,0 +1,19 @@
+{
+  "name": "alert-intake",
+  "id": "nobetciAlertIntake",
+  "active": false,
+  "settings": {"executionOrder": "v1"},
+  "nodes": [
+    {"id": "w1", "name": "Webhook", "type": "n8n-nodes-base.webhook", "typeVersion": 2, "position": [0, 0],
+     "webhookId": "5d0c3c8e-1b2a-4c55-9a0e-1c2b3d4e5f60",
+     "parameters": {"httpMethod": "POST", "path": "alert", "responseMode": "responseNode"}},
+    {"id": "c1", "name": "Dedup", "type": "n8n-nodes-base.code", "typeVersion": 2, "position": [220, 0],
+     "parameters": {"jsCode": "// One notification per alert name and service per window; repeats are counted, not sent.\nconst WINDOW_MS = 10 * 60 * 1000;\nconst seen = $getWorkflowStaticData('global');\nconst b = $input.first().json.body || {};\nconst key = `${b.alertname}|${b.service || ''}`;\nconst now = Date.now();\nconst last = seen[key];\nlet forward = false;\nif (!last || now - last.first > WINDOW_MS) { seen[key] = {first: now, repeats: 0}; forward = true; }\nelse { last.repeats += 1; }\nreturn [{json: {key, forward, repeats: seen[key].repeats}}];"}},
+    {"id": "r1", "name": "Respond", "type": "n8n-nodes-base.respondToWebhook", "typeVersion": 1.1, "position": [440, 0],
+     "parameters": {"respondWith": "json", "responseBody": "={{ JSON.stringify($json) }}"}}
+  ],
+  "connections": {
+    "Webhook": {"main": [[{"node": "Dedup", "type": "main", "index": 0}]]},
+    "Dedup": {"main": [[{"node": "Respond", "type": "main", "index": 0}]]}
+  }
+}

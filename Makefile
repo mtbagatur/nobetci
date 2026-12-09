@@ -1,4 +1,4 @@
-.PHONY: up setup test burst db-outage bad-release graylog-outage alert-noise elk grafana mq mq-consumer-stop jenkins weblogic weblogic-db-freeze down reports
+.PHONY: up setup test burst db-outage bad-release graylog-outage alert-noise elk grafana mq mq-consumer-stop jenkins n8n weblogic weblogic-db-freeze down reports
 
 up:            ## start the whole stack
 	docker compose up -d --build
@@ -30,6 +30,9 @@ mq-consumer-stop: ## scenario 6: MQ consumer stops for 10 min while the producer
 jenkins:       ## add-on: Jenkins with a release-gate pipeline (no page firing + smoke logins) on localhost:8081
 	mkdir -p jenkins/secrets && [ -s jenkins/secrets/admin ] || python3 -c 'import secrets;print(secrets.token_urlsafe(18),end="")' > jenkins/secrets/admin
 	docker compose -f compose.yaml -f compose.jenkins.yaml up -d --build postgres keycloak prometheus jenkins
+n8n:           ## add-on: n8n alert-intake webhook (dedup per alert and service, 10 min) on 127.0.0.1:5689
+	docker compose -f compose.yaml -f compose.n8n.yaml run --rm --entrypoint sh n8n-lab -c 'n8n import:workflow --input=/import/alert-intake.json && n8n update:workflow --id=nobetciAlertIntake --active=true'
+	docker compose -f compose.yaml -f compose.n8n.yaml up -d n8n-lab
 weblogic:      ## add-on: WebLogic Admin Server + data source (needs Oracle registry login, see docs/examples/weblogic-db-freeze)
 	docker compose -f compose.yaml -f compose.weblogic.yaml up -d postgres weblogic
 weblogic-db-freeze: ## scenario 5: database frozen 120 s under WebLogic
@@ -37,4 +40,4 @@ weblogic-db-freeze: ## scenario 5: database frozen 120 s under WebLogic
 reports:       ## list generated incident reports
 	@ls -1 reports
 down:          ## stop everything (data is kept)
-	docker compose -f compose.yaml -f compose.elk.yaml -f compose.weblogic.yaml -f compose.grafana.yaml -f compose.mq.yaml -f compose.jenkins.yaml stop
+	docker compose -f compose.yaml -f compose.elk.yaml -f compose.weblogic.yaml -f compose.grafana.yaml -f compose.mq.yaml -f compose.jenkins.yaml -f compose.n8n.yaml stop
