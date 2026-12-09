@@ -1,0 +1,9 @@
+label: stop600-1
+producer: 10 msg/s for 900 s; consumer stopped 120-720 s
+window: 2026-12-09T05:32:20.747Z -> 2026-12-09T05:47:24.727Z
+consumer stop: 2026-12-09T05:34:20.747Z -> 2026-12-09T05:44:20.747Z
+puts: 9000 sent, 7999 accepted (201), 1001 refused; by result: {'201': 7999, '503 2053 MQWB0055E': 1001}
+first refused put: 2026-12-09T05:42:40.849Z
+gets: 7999 received, 7999 distinct, duplicates 0
+accepted but never received: 0; received but not accepted: 0
+wait in queue: max 600.1 s, median 255.88 s

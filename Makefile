@@ -1,4 +1,4 @@
-.PHONY: up setup test burst db-outage bad-release graylog-outage alert-noise elk grafana weblogic weblogic-db-freeze down reports
+.PHONY: up setup test burst db-outage bad-release graylog-outage alert-noise elk grafana mq mq-consumer-stop weblogic weblogic-db-freeze down reports
 
 up:            ## start the whole stack
 	docker compose up -d --build
@@ -22,6 +22,11 @@ elk:           ## add-on: ELK reads the same Kafka topic (stop graylog/opensearc
 grafana:       ## add-on: provisioned login-health dashboard on localhost:3000
 	python3 grafana/make_dashboard.py
 	docker compose -f compose.yaml -f compose.grafana.yaml up -d postgres keycloak prometheus grafana
+mq:            ## add-on: IBM MQ developer queue manager + queue-depth exporter (LICENSE=accept: IBM MQ Advanced for Developers licence)
+	mkdir -p mq/secrets && for f in app admin; do [ -s mq/secrets/$$f ] || python3 -c 'import secrets;print(secrets.token_urlsafe(18),end="")' > mq/secrets/$$f; done
+	docker compose -f compose.yaml -f compose.mq.yaml up -d mq mq-exporter prometheus
+mq-consumer-stop: ## scenario 6: MQ consumer stops for 10 min while the producer sends 10 msg/s (about 16 min)
+	python3 scripts/mq-consumer-stop.py stop600 900 120 600 10
 weblogic:      ## add-on: WebLogic Admin Server + data source (needs Oracle registry login, see docs/examples/weblogic-db-freeze)
 	docker compose -f compose.yaml -f compose.weblogic.yaml up -d postgres weblogic
 weblogic-db-freeze: ## scenario 5: database frozen 120 s under WebLogic
@@ -29,4 +34,4 @@ weblogic-db-freeze: ## scenario 5: database frozen 120 s under WebLogic
 reports:       ## list generated incident reports
 	@ls -1 reports
 down:          ## stop everything (data is kept)
-	docker compose -f compose.yaml -f compose.elk.yaml -f compose.weblogic.yaml -f compose.grafana.yaml stop
+	docker compose -f compose.yaml -f compose.elk.yaml -f compose.weblogic.yaml -f compose.grafana.yaml -f compose.mq.yaml stop

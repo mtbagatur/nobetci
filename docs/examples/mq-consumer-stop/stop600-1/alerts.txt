@@ -1,0 +1,6 @@
+pending: MqConsumerGone 05:34:30Z -> 05:34:55Z (first seen 10 s after consumer stop, 5 s steps)
+pending: MqOldestMessageOld 05:35:30Z -> 05:35:40Z (first seen 70 s after consumer stop, 5 s steps)
+pending: MqQueueNearlyFull 05:41:10Z -> 05:41:15Z (first seen 410 s after consumer stop, 5 s steps)
+firing: MqConsumerGone 05:35:00Z -> 05:45:45Z (first seen 40 s after consumer stop, 5 s steps)
+firing: MqOldestMessageOld 05:35:45Z -> 05:45:35Z (first seen 85 s after consumer stop, 5 s steps)
+firing: MqQueueNearlyFull 05:41:20Z -> 05:44:40Z (first seen 420 s after consumer stop, 5 s steps)

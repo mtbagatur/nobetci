@@ -1,0 +1,36 @@
+# IBM MQ add-on (N-MQ): a queue manager whose consumer stops, next to the Kafka scenario.
+# Use: make mq   (docker compose -f compose.yaml -f compose.mq.yaml up -d mq mq-exporter prometheus)
+# Developer image; LICENSE=accept means the IBM MQ Advanced for Developers licence is accepted.
+# Passwords are random local files in mq/secrets/ (git-ignored), created by `make mq`.
+services:
+  mq:
+    image: icr.io/ibm-messaging/mq:${MQ_VERSION:-10.0.1.0-r2}
+    environment:
+      LICENSE: accept
+      MQ_QMGR_NAME: QM1
+      MQ_ENABLE_METRICS: "true"
+    volumes:
+      - ./mq/secrets/app:/run/secrets/mqAppPassword:ro
+      - ./mq/secrets/admin:/run/secrets/mqAdminPassword:ro
+      - ./mq/10-monitoring.mqsc:/etc/mqm/10-monitoring.mqsc:ro
+      - mqdata:/mnt/mqm
+    ports: ["127.0.0.1:9443:9443", "127.0.0.1:9157:9157"]
+
+  mq-exporter:
+    image: python:3.12-slim
+    command: ["python", "/app/exporter.py"]
+    environment:
+      MQ_REST: https://mq:9443
+      QUEUES: DEV.QUEUE.1
+    volumes:
+      - ./mq/exporter.py:/app/exporter.py:ro
+      - ./mq/secrets/admin:/run/secrets/mqAdminPassword:ro
+    depends_on: [mq]
+
+  prometheus:
+    volumes:
+      - ./prometheus/mq/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./prometheus/mq/rules.yml:/etc/prometheus/rules-mq.yml:ro
+
+volumes:
+  mqdata:

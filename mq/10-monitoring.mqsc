@@ -1,0 +1,2 @@
+* Turn on queue monitoring so DISPLAY QSTATUS reports MSGAGE (age of the oldest message).
+ALTER QMGR MONQ(MEDIUM)

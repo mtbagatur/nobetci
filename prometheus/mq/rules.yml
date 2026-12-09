@@ -1,0 +1,24 @@
+# A stopped consumer does not fail anything at first: messages wait. These rules watch the wait.
+groups:
+  - name: mq-backlog
+    rules:
+      - alert: MqConsumerGone
+        # Messages are waiting and nobody has the queue open for input.
+        expr: ibmmq_lab_queue_depth > 0 and ibmmq_lab_queue_input_handles == 0
+        for: 30s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.queue }}: {{ $value }} messages waiting, no consumer connected"
+      - alert: MqOldestMessageOld
+        expr: ibmmq_lab_queue_oldest_message_age_seconds > 60
+        for: 15s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.queue }}: oldest message waited {{ $value }} s"
+      - alert: MqQueueNearlyFull
+        # At MAXDEPTH the producer's put fails (MQRC_Q_FULL 2053): from here on messages can be lost.
+        expr: ibmmq_lab_queue_depth / ibmmq_lab_queue_max_depth > 0.8
+        for: 10s
+        labels: {severity: page}
+        annotations:
+          summary: "{{ $labels.queue }} is {{ $value | humanizePercentage }} full"

@@ -6,3 +6,4 @@ __pycache__/
 weblogic/drivers/*.jar
 weblogic/local.properties
 weblogic/local-db.properties
+mq/secrets/
